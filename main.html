@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Machinery Tuning Atelier | Тюнинг в машиностроении</title>
+    <!-- Подключение Google Fonts для современной типографики -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700&family=Orbitron:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome 6 (бесплатные иконки) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* Глобальные стили и сброс */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #0a0c10;
+            font-family: 'Inter', sans-serif;
+            color: #eef2ff;
+            line-height: 1.5;
+            scroll-behavior: smooth;
+        }
+
+        /* Кастомный скролл для индустриального стиля */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #1a1e2a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #f39c12;
+            border-radius: 4px;
+        }
+
+        /* Основные утилиты */
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        section {
+            padding: 5rem 0;
+            border-bottom: 1px solid rgba(243, 156, 18, 0.2);
+        }
+
+        h1, h2, h3, .logo, .nav-links a {
+            font-family: 'Orbitron', monospace;
+            letter-spacing: 1px;
+        }
+
+        h2 {
+            font-size: 2.2rem;
+            margin-bottom: 2.5rem;
+            position: relative;
+            display: inline-block;
+        }
+        h2:after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 70px;
+            height: 3px;
+            background: #f39c12;
+            border-radius: 3px;
+        }
+
+        .btn {
+            display: inline-block;
+            background: linear-gradient(135deg, #f39c12, #e67e22);
+            border: none;
+            padding: 0.8rem 2rem;
+            font-weight: 600;
+            border-radius: 40px;
+            color: #0a0c10;
+            text-decoration: none;
+            transition: transform 0.2s, box-shadow 0.2s;
+            cursor: pointer;
+            font-family: 'Inter', sans-serif;
+            font-size: 1rem;
+        }
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(243, 156, 18, 0.3);
+        }
+        .btn-outline {
+            background: transparent;
+            border: 2px solid #f39c12;
+            color: #f39c12;
+        }
+        .btn-outline:hover {
+            background: #f39c12;
+            color: #0a0c10;
+        }
+
+        /* Стили для React-компонентов (будут рендериться внутри #root) */
+        .hero {
+            min-height: 90vh;
+            display: flex;
+            align-items: center;
+            background: radial-gradient(circle at 10% 20%, #11151f, #05070a);
+        }
+        .hero-content h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+        .hero-content h1 span {
+            color: #f39c12;
+        }
+        .hero-content p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 1.5rem 0 2rem;
+            color: #cbd5e6;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        .service-card {
+            background: rgba(20, 25, 38, 0.7);
+            backdrop-filter: blur(2px);
+            padding: 2rem 1.5rem;
+            border-radius: 24px;
+            border: 1px solid rgba(243, 156, 18, 0.3);
+            transition: all 0.3s;
+        }
+        .service-card:hover {
+            transform: translateY(-8px);
+            border-color: #f39c12;
+            box-shadow: 0 20px 30px -12px rgba(0,0,0,0.5);
+        }
+        .service-card i {
+            font-size: 2.5rem;
+            color: #f39c12;
+            margin-bottom: 1.2rem;
+        }
+        .service-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.8rem;
+        }
+        .service-card p {
+            color: #b9c3db;
+        }
+
+        .about-text {
+            max-width: 800px;
+            font-size: 1.1rem;
+            color: #ccd6f0;
+        }
+        .features {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        .feature-item {
+            background: #10131e;
+            padding: 1rem 1.5rem;
+            border-radius: 60px;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            font-weight: 500;
+        }
+        .feature-item i {
+            color: #f39c12;
+            font-size: 1.2rem;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        .contact-info {
+            background: #10131e;
+            padding: 1.8rem;
+            border-radius: 24px;
+        }
+        .contact-info p {
+            margin: 1rem 0;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+        .contact-info i {
+            width: 30px;
+            color: #f39c12;
+            font-size: 1.2rem;
+        }
+        .contact-form input, .contact-form textarea {
+            width: 100%;
+            background: #1a1e2c;
+            border: 1px solid #2d3348;
+            border-radius: 16px;
+            padding: 0.9rem 1.2rem;
+            margin-bottom: 1rem;
+            color: white;
+            font-family: 'Inter', sans-serif;
+            transition: 0.2s;
+        }
+        .contact-form input:focus, .contact-form textarea:focus {
+            outline: none;
+            border-color: #f39c12;
+        }
+        .contact-form button {
+            width: 100%;
+        }
+        .footer {
+            text-align: center;
+            padding: 2rem 0;
+            color: #8a99b4;
+            border-top: 1px solid rgba(243,156,18,0.2);
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 1.5rem;
+            }
+            .hero-content h1 {
+                font-size: 2.2rem;
+            }
+            h2 {
+                font-size: 1.8rem;
+            }
+            section {
+                padding: 3rem 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+
+    <!-- Подключаем React и ReactDOM через CDN, а также Babel для JSX -->
+    <script src="https://cdn.jsdelivr.net/npm/react@18.2.0/umd/react.development.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/react-dom@18.2.0/umd/react-dom.development.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@babel/standalone/babel.min.js"></script>
+    
+    <!-- Наш React-компонент (будет транспилирован Babel) -->
+    <script type="text/babel">
+        // Используем функциональные компоненты, хуки useState
+        const { useState } = React;
+
+        // Компонент Header (навигация)
+        const Header = () => {
+            return (
+                <header style={{ 
+                    backgroundColor: 'rgba(10, 12, 16, 0.9)', 
+                    backdropFilter: 'blur(12px)', 
+                    position: 'sticky', 
+                    top: 0, 
+                    zIndex: 100,
+                    borderBottom: '1px solid rgba(243,156,18,0.3)'
+                }}>
+                    <div className="container" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '1rem 2rem' }}>
+                        <div className="logo" style={{ fontSize: '1.6rem', fontWeight: 700 }}>
+                            <i className="fas fa-cogs" style={{ color: '#f39c12', marginRight: '8px' }}></i>
+                            MACH<span style={{ color: '#f39c12' }}>TUNE</span>
+                        </div>
+                        <nav className="nav-links" style={{ display: 'flex', gap: '2rem' }}>
+                            <a href="#home" style={{ textDecoration: 'none', color: '#eef2ff', transition: '0.2s', fontWeight: 500 }}>Главная</a>
+                            <a href="#services" style={{ textDecoration: 'none', color: '#eef2ff', transition: '0.2s', fontWeight: 500 }}>Услуги</a>
+                            <a href="#about" style={{ textDecoration: 'none', color: '#eef2ff', transition: '0.2s', fontWeight: 500 }}>О нас</a>
+                            <a href="#contact" style={{ textDecoration: 'none', color: '#eef2ff', transition: '0.2s', fontWeight: 500 }}>Контакты</a>
+                        </nav>
+                    </div>
+                </header>
+            );
+        };
+
+        // Компонент Hero (главный блок)
+        const Hero = () => {
+            return (
+                <section id="home" className="hero">
+                    <div className="container hero-content">
+                        <h1>Тюнинг в машиностроении<br/><span>Новый уровень мощности и точности</span></h1>
+                        <p>Повышаем производительность промышленного оборудования, модернизируем станки с ЧПУ и увеличиваем ресурс агрегатов. Инжиниринг, прототипирование, финальная доводка.</p>
+                        <a href="#contact" className="btn">Обсудить проект <i className="fas fa-arrow-right"></i></a>
+                    </div>
+                </section>
+            );
+        };
+
+        // Компонент услуг (используем массив данных)
+        const Services = () => {
+            const servicesList = [
+                { icon: "fas fa-microchip", title: "ЧПУ-модернизация", desc: "Обновление систем управления, увеличение скорости обработки и точности позиционирования." },
+                { icon: "fas fa-tachometer-alt", title: "Форсировка двигателей", desc: "Тюнинг ДВС, турбонаддув, перенастройка ECU для промышленных моторов." },
+                { icon: "fas fa-robot", title: "Роботизация линий", desc: "Интеграция роботизированных комплексов, повышение автоматизации." },
+                { icon: "fas fa-chart-line", title: "Повышение КПД", desc: "Оптимизация гидравлических и пневматических систем, снижение энергопотребления." },
+                { icon: "fas fa-tools", title: "Ремоторизация", desc: "Замена устаревших двигателей на современные энергоэффективные аналоги." },
+                { icon: "fas fa-vibrations", title: "Вибродиагностика", desc: "Балансировка и настройка для снижения вибрации и износа." }
+            ];
+            return (
+                <section id="services">
+                    <div className="container">
+                        <h2>Наши услуги по тюнингу</h2>
+                        <div className="services-grid">
+                            {servicesList.map((service, idx) => (
+                                <div className="service-card" key={idx}>
+                                    <i className={service.icon}></i>
+                                    <h3>{service.title}</h3>
+                                    <p>{service.desc}</p>
+                                </div>
+                            ))}
+                        </div>
+                    </div>
+                </section>
+            );
+        };
+
+        // Компонент About (о компании)
+        const About = () => {
+            return (
+                <section id="about">
+                    <div className="container">
+                        <h2>О тюнинг-ателье</h2>
+                        <div className="about-text">
+                            <p>Основанное инженерами-механиками и электронщиками, наше ателье специализируется на глубокой модернизации промышленного оборудования. Работаем с металлообрабатывающими станками, двигателями внутреннего сгорания, гидравлическими прессами, конвейерными системами.</p>
+                            <p>Каждый проект начинается с детальной диагностики, затем разрабатывается индивидуальное решение — от кастомной прошивки контроллеров до механообработки деталей повышенной прочности. Мы возвращаем технике вторую жизнь и повышаем её эффективность на 30-70%.</p>
+                        </div>
+                        <div className="features">
+                            <div className="feature-item"><i className="fas fa-check-circle"></i> Опыт 12 лет</div>
+                            <div className="feature-item"><i className="fas fa-check-circle"></i> Гарантия на работы</div>
+                            <div className="feature-item"><i className="fas fa-check-circle"></i> Динамический стенд</div>
+                            <div className="feature-item"><i className="fas fa-check-circle"></i> Инжиниринговое бюро</div>
+                        </div>
+                    </div>
+                </section>
+            );
+        };
+
+        // Компонент Contact с формой и состоянием (используем useState для обратной связи)
+        const Contact = () => {
+            const [formData, setFormData] = useState({ name: '', email: '', message: '' });
+            const [submitStatus, setSubmitStatus] = useState('');
+
+            const handleChange = (e) => {
+                setFormData({ ...formData, [e.target.name]: e.target.value });
+            };
+
+            const handleSubmit = (e) => {
+                e.preventDefault();
+                // Имитация отправки данных (без реального бэкенда, но с уведомлением)
+                if (formData.name && formData.email && formData.message) {
+                    setSubmitStatus('Спасибо! Мы свяжемся с вами в ближайшее время.');
+                    setFormData({ name: '', email: '', message: '' });
+                    setTimeout(() => setSubmitStatus(''), 5000);
+                } else {
+                    setSubmitStatus('Пожалуйста, заполните все поля.');
+                    setTimeout(() => setSubmitStatus(''), 4000);
+                }
+            };
+
+            return (
+                <section id="contact">
+                    <div className="container">
+                        <h2>Связаться с нами</h2>
+                        <div className="contact-grid">
+                            <div className="contact-info">
+                                <h3><i className="fas fa-map-marker-alt" style={{color: '#f39c12'}}></i> Контакты</h3>
+                                <p><i className="fas fa-phone-alt"></i> +7 (961) 413-21-20</p>
+                                <p><i className="fas fa-envelope"></i> lapshin_ya@t.top-academy.ru</p>
+                                <p><i className="fas fa-clock"></i> Пн-Пт: 9:00 – 20:00</p>
+                                <p><i className="fas fa-location-dot"></i> Новочеркасск, Дубовского 3 "ДОССАФ", кабинет 214</p>
+                                <div style={{marginTop: '1.5rem'}}>
+                                    <i className="fab fa-telegram" style={{fontSize: '1.8rem', marginRight: '1rem', color:'#f39c12'}}></i>
+                                    <i className="fab fa-whatsapp" style={{fontSize: '1.8rem', marginRight: '1rem', color:'#f39c12'}}></i>
+                                    <i className="fab fa-vk" style={{fontSize: '1.8rem', color:'#f39c12'}}></i>
+                                </div>
+                            </div>
+                            <div className="contact-form">
+                                <form onSubmit={handleSubmit}>
+                                    <input type="text" name="name" placeholder="Ваше имя" value={formData.name} onChange={handleChange} required />
+                                    <input type="email" name="email" placeholder="Email" value={formData.email} onChange={handleChange} required />
+                                    <textarea name="message" rows="4" placeholder="Опишите задачу или тип оборудования..." value={formData.message} onChange={handleChange} required></textarea>
+                                    <button type="submit" className="btn">Отправить запрос</button>
+                                    {submitStatus && <p style={{marginTop: '1rem', color: '#f39c12', textAlign: 'center'}}>{submitStatus}</p>}
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            );
+        };
+
+        // Компонент Footer
+        const Footer = () => {
+            return (
+                <footer className="footer">
+                    <div className="container">
+                        <p>© 2026` Machinery Tuning Atelier — Тюнинг в машиностроении. Все права защищены.</p>
+                        <p style={{marginTop: '0.5rem', fontSize: '0.85rem'}}>Разработка и инжиниринг промышленных решений повышенной мощности</p>
+                    </div>
+                </footer>
+            );
+        };
+
+        // Главный компонент App, собирающий все секции
+        const App = () => {
+            return (
+                <>
+                    <Header />
+                    <main>
+                        <Hero />
+                        <Services />
+                        <About />
+                        <Contact />
+                    </main>
+                    <Footer />
+                </>
+            );
+        };
+
+        // Рендеринг приложения в корневой div
+        ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+    </script>
+</body>
+</html>
